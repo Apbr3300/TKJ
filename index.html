@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Muhammad Is Alfiansyah Nurfurqon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .bg-animation{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index:-1;
+      overflow:hidden;
+      background:linear-gradient(135deg,#050816,#0a1633,#081b4d);
+    }
+
+    .cube{
+      position:absolute;
+      width:80px;
+      height:80px;
+      border:2px solid rgba(255,255,255,0.1);
+      transform-style:preserve-3d;
+      animation:rotateCube 12s infinite linear;
+    }
+
+    .cube::before,
+    .cube::after{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      border:2px solid rgba(0,183,255,0.2);
+    }
+
+    .cube:nth-child(1){
+      top:10%;
+      left:15%;
+      animation-duration:10s;
+    }
+
+    .cube:nth-child(2){
+      top:60%;
+      left:70%;
+      animation-duration:16s;
+      width:120px;
+      height:120px;
+    }
+
+    .cube:nth-child(3){
+      top:30%;
+      left:80%;
+      animation-duration:20s;
+      width:60px;
+      height:60px;
+    }
+
+    @keyframes rotateCube{
+      from{
+        transform:rotateX(0deg) rotateY(0deg);
+      }
+      to{
+        transform:rotateX(360deg) rotateY(360deg);
+      }
+    }
+
+    header{
+      width:100%;
+      padding:20px 10%;
+      position:fixed;
+      top:0;
+      left:0;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.2);
+      z-index:1000;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:700;
+      color:#00b7ff;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00b7ff;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 10%;
+    }
+
+    .hero-content{
+      max-width:800px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero h1 span{
+      color:#00b7ff;
+    }
+
+    .hero p{
+      color:#b5c7ff;
+      font-size:1.1rem;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 35px;
+      border-radius:50px;
+      background:#00b7ff;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,183,255,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 30px rgba(0,183,255,0.7);
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:60px;
+      color:#00b7ff;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .about-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:40px;
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      transition:0.4s;
+      transform-style:preserve-3d;
+    }
+
+    .about-card:hover{
+      transform:rotateY(10deg) rotateX(10deg) translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .about-card h3{
+      margin-bottom:20px;
+      color:#00b7ff;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px) rotateX(10deg);
+      background:rgba(0,183,255,0.1);
+    }
+
+    .skill-box h3{
+      margin-top:15px;
+      color:#00b7ff;
+    }
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact-card{
+      max-width:700px;
+      margin:auto;
+      background:rgba(255,255,255,0.05);
+      padding:50px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#a0b4ff;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:2.7rem;
+      }
+    }
+
+    @media(max-width:600px){
+
+      header{
+        padding:20px 5%;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+      .hero{
+        padding:120px 5%;
+      }
+
+      .hero h1{
+        font-size:2.1rem;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+      section{
+        padding:80px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-animation">
+    <div class="cube"></div>
+    <div class="cube"></div>
+    <div class="cube"></div>
+  </div>
+
+  <header>
+    <nav>
+      <div class="logo">Portfolio</div>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Skill</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Halo, Saya <span>Muhammad Is Alfiansyah Nurfurqon</span></h1>
+
+      <p>
+        Seorang lulusan SMK dengan passion di dunia game, teknologi,
+        dan desain modern.
+      </p>
+
+      <a href="#about" class="btn">Lihat Portfolio</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">Tentang Saya</h2>
+
+    <div class="about">
+      <div class="about-card">
+        <h3>Profil</h3>
+        <p>
+          Saya adalah Muhammad Is Alfiansyah Nurfurqon.
+          Memiliki latar belakang pendidikan SMK dan
+          tertarik pada dunia teknologi, game, serta desain web modern.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Keahlian</h3>
+        <p>
+          Skill utama saya adalah bermain game dan memahami
+          strategi digital.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skill Saya</h2>
+
+    <div class="skills">
+
+      <div class="skill-box">
+        <h3>Gaming</h3>
+        <p>
+          Fokus pada strategi, teamwork,
+          dan competitive gaming.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Responsive Design</h3>
+        <p>
+          Membuat tampilan website yang modern
+          dan nyaman di semua perangkat.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Creative Design</h3>
+        <p>
+          Menyukai desain futuristik,
+          warna biru tua, dan animasi interaktif.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Kontak</h2>
+
+    <div class="contact-card">
+      <h3>Mari Terhubung</h3>
+      <br>
+      <p>
+        Terima kasih telah mengunjungi portfolio saya.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Muhammad Is Alfiansyah Nurfurqon | Portfolio Website
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.about-card, .skill-box');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 20;
+        const rotateX = ((y / rect.height) - 0.5) * -20;
+
+        card.style.transform =
+          `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform =
+          'perspective(1000px) rotateX(0) rotateY(0)';
+      });
+    });
+  </script>
+
+</body>
+</html>
